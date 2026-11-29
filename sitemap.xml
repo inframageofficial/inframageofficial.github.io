@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOURDOMAIN.com/</loc></url>
+  <url><loc>https://YOURDOMAIN.com/service-map</loc></url>
+  <url><loc>https://YOURDOMAIN.com/calculator</loc></url>
+  <url><loc>https://YOURDOMAIN.com/free-plans</loc></url>
+  <url><loc>https://YOURDOMAIN.com/certifications</loc></url>
+  <url><loc>https://YOURDOMAIN.com/about</loc></url>
+  <url><loc>https://YOURDOMAIN.com/contact</loc></url>
+  <url><loc>https://YOURDOMAIN.com/privacy</loc></url>
+  <url><loc>https://YOURDOMAIN.com/disclosure</loc></url>
+  <url><loc>https://YOURDOMAIN.com/guides/serverless</loc></url>
+  <url><loc>https://YOURDOMAIN.com/guides/kubernetes</loc></url>
+  <url><loc>https://YOURDOMAIN.com/guides/databases</loc></url>
+  <url><loc>https://YOURDOMAIN.com/guides/storage</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/virtual-machines</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/serverless-functions</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/managed-kubernetes</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/object-storage</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/managed-relational-databases</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/nosql-databases</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/data-warehouse</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/load-balancing</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/content-delivery-network</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/dns</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/message-queue</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/identity-and-access</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/ml-platform</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/foundation-models</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/monitoring-and-logging</loc></url>
+  <url><loc>https://YOURDOMAIN.com/services/secrets-management</loc></url>
+</urlset>

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Route 53 equivalent in Azure and Google Cloud | Inframage</title>
+<meta name="description" content="The Azure and Google Cloud equivalents of AWS Route 53: Azure DNS and Cloud DNS. See what it does and how the three differ.">
+<link rel="canonical" href="https://YOURDOMAIN.com/services/dns">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Newsreader:wght@400;600&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7f9;--surface:#fff;--ink:#14202b;--mute:#566574;--line:#d9e0e6;--aws:#a85600;--az:#0a5fbf;--gcp:#177a4d;--hi:#fff6c9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--surface:#17212b;--ink:#e8eef3;--mute:#9aaab8;--line:#2a3846;--aws:#f0a050;--az:#6aaaf5;--gcp:#55c98f;--hi:#4a4210;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--surface:#17212b;--ink:#e8eef3;--mute:#9aaab8;--line:#2a3846;--aws:#f0a050;--az:#6aaaf5;--gcp:#55c98f;--hi:#4a4210;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif}
+a{color:inherit}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.brand{padding:22px 0 10px}
+.brand h1{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.brand p{margin:4px 0 0;color:var(--mute);max-width:60ch}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav a{padding:10px 14px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap;font-weight:600}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+nav a:hover{color:var(--ink)}
+main{padding:24px 0 48px}
+h2{font-size:1.6rem;letter-spacing:-.01em;margin:0 0 8px}
+.lede{font-family:Newsreader,Georgia,serif;font-size:1.2rem;line-height:1.5;max-width:62ch;margin:0 0 20px}
+.tools{display:flex;gap:12px;align-items:center;margin:0 0 14px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:220px;max-width:420px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+input:focus-visible,a:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px}
+th,td{text-align:left;padding:10px 14px;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{position:sticky;top:0;background:var(--surface);border-bottom:3px solid var(--line);font-size:.95rem}
+th.aws{border-bottom-color:var(--aws);color:var(--aws)}th.az{border-bottom-color:var(--az);color:var(--az)}th.gcp{border-bottom-color:var(--gcp);color:var(--gcp)}
+tr.cat th{background:var(--bg);font-size:.9rem;color:var(--mute);padding:8px 14px}
+td:first-child{font-weight:600;width:24%}
+td small{display:block;margin-top:2px}
+.note{color:var(--mute);font-size:.9rem;margin-top:14px;max-width:70ch}
+.empty{padding:24px;color:var(--mute)}
+article h3{font-size:1.1rem;margin:28px 0 8px}
+article p{font-family:Newsreader,Georgia,serif;font-size:1.15rem;max-width:62ch}
+ul.pick{list-style:none;margin:0;padding:0;max-width:700px}
+ul.pick li{display:flex;gap:16px;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.pick b{text-align:right;flex:0 0 42%}
+.back{display:inline-block;margin-top:24px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--mute);font-size:.88rem}
+@media (max-width:600px){.brand h1{font-size:1.25rem}ul.pick li{flex-direction:column;gap:2px}ul.pick b{text-align:left}}
+
+[hidden]{display:none!important}
+.brand .sitename{margin:0;font-size:1.8rem;font-weight:700;letter-spacing:-.035em;line-height:1.15;font-family:Inter,"Public Sans",system-ui,sans-serif}
+.brand .sitename span{font-weight:400}
+.brand .sitename a{text-decoration:none;color:var(--brand)}
+:root{--brand:#000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--brand:#f2f2f2}}
+:root[data-theme="dark"]{--brand:#f2f2f2}
+h1.title{font-size:1.6rem;letter-spacing:-.01em;margin:0 0 8px}
+.related{margin-top:32px}.related ul{padding-left:18px;margin:8px 0}.related li{margin:6px 0}
+.hero{padding:40px 0 12px}
+.hero h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.12;letter-spacing:-.02em;margin:0 0 14px;max-width:18ch}
+.hero .lede{margin-bottom:22px}
+.hero form{display:flex;gap:8px;max-width:560px}
+.hero input[type=search]{max-width:none;padding:14px 14px;font-size:1.05rem}
+button,.btn{font:inherit;font-weight:600;padding:12px 18px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink)}
+.hint{color:var(--mute);font-size:.9rem;margin:8px 0 18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+section.block{margin-top:44px}
+section.block h2{font-size:1.3rem;margin:0 0 14px;letter-spacing:-.01em}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{display:block;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px;text-decoration:none}
+.card:hover{border-color:var(--ink)}
+.card h3{margin:0 0 10px;font-size:1.05rem}
+.card div{display:flex;gap:10px;padding:3px 0;font-size:.95rem}
+.card div b{flex:0 0 52px;font-size:.8rem;padding-top:2px}
+.card .aws b{color:var(--aws)}.card .az b{color:var(--az)}.card .gcp b{color:var(--gcp)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.cats a{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;text-decoration:none;font-weight:600}
+.cats a:hover{border-color:var(--ink)}
+.cats small{display:block;font-weight:400;color:var(--mute)}
+.trust{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px;max-width:760px}
+.trust p{margin:0;font-family:Newsreader,Georgia,serif;font-size:1.1rem}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
+@media (max-width:600px){.hero form{flex-direction:column}}
+.calc{display:grid;gap:18px;max-width:760px}
+.field label,.field legend{font-weight:600;display:block;margin-bottom:6px;padding:0}
+select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+select:focus-visible,input[type=range]:focus-visible,summary:focus-visible{outline:3px solid var(--az);outline-offset:2px}
+.sl{display:grid;grid-template-columns:1fr 28px;gap:4px 12px;align-items:center;margin:10px 0}
+.sl label{grid-column:1/-1;font-weight:400;margin:0}
+.sl input{width:100%}
+.sl span{text-align:right;font-weight:600}
+.res{margin-top:32px;max-width:760px}
+.crow{display:grid;grid-template-columns:110px 1fr 40px;gap:12px;align-items:center;margin:12px 0 2px}
+.crow b{text-align:right}
+.bar{height:16px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%}
+.crow.aws .bar i{background:var(--aws)}.crow.az .bar i{background:var(--az)}.crow.gcp .bar i{background:var(--gcp)}
+.lead{font-size:.9rem;color:var(--mute);margin:0 0 4px 122px}
+details{margin-top:24px;max-width:760px}
+summary{cursor:pointer;font-weight:600}
+.get{font-weight:600;white-space:nowrap}
+ul.diffs{max-width:70ch;padding-left:20px}ul.diffs li{margin:8px 0}
+article h2{font-size:1.2rem;margin:28px 0 8px}
+.start .btn.top.aws{background:var(--aws);border-color:var(--aws);color:var(--bg)}.start .btn.top.az{background:var(--az);border-color:var(--az);color:var(--bg)}.start .btn.top.gcp{background:var(--gcp);border-color:var(--gcp);color:var(--bg)}
+.start{display:flex;gap:10px;flex-wrap:wrap}
+.start .btn.aws{border-color:var(--aws);color:var(--aws)}.start .btn.az{border-color:var(--az);color:var(--az)}.start .btn.gcp{border-color:var(--gcp);color:var(--gcp)}
+@media (max-width:600px){.crow{grid-template-columns:84px 1fr 36px}.lead{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand"><p class="sitename"><a href="../index.html">Infra<span>mage</span></a></p><p>Compare AWS, Azure and Google Cloud services.</p></div>
+  <nav aria-label="Sections"><a href="../index.html">Home</a><a href="../service-map.html">Service map</a><a href="../calculator.html">Find a provider</a><a href="../free-plans.html">Free plans</a><a href="../certifications.html">Certifications</a><a href="../guides/serverless.html">Serverless</a><a href="../guides/kubernetes.html">Kubernetes</a><a href="../guides/databases.html">Databases</a><a href="../guides/storage.html">Storage</a></nav>
+ </div>
+</header>
+<main class="wrap">
+<article><h1 class="title">Route 53 equivalent in Azure and Google Cloud</h1>
+<p class="lede">Translate domain names into addresses and send visitors to the right servers.</p>
+<div class="scroll"><table><thead><tr><th>Service type</th><th class="aws">AWS</th><th class="az">Azure</th><th class="gcp">Google Cloud</th></tr></thead><tbody><tr><td>DNS</td><td>Route 53</td><td>Azure DNS</td><td>Cloud DNS</td></tr></tbody></table></div>
+<h2 style="font-size:1.2rem;margin-top:28px">How they differ</h2>
+<ul class="diffs"><li>Route 53 also handles domain registration and routing based on health checks.</li><li>All three can host the DNS records for your own domain. Check whether you also want to register the domain with the same provider.</li><li>Traffic routing rules differ: Route 53 has routing policies, Azure uses Traffic Manager for similar jobs, and Cloud DNS has its own routing policies.</li></ul>
+<h2 style="font-size:1.2rem;margin-top:28px">Coming from another cloud?</h2>
+<ul class="diffs"><li>From AWS (Route 53): Azure uses Azure DNS, and Google Cloud uses Cloud DNS.</li><li>From Azure (Azure DNS): AWS uses Route 53, and Google Cloud uses Cloud DNS.</li><li>From Google Cloud (Cloud DNS): AWS uses Route 53, and Azure uses Azure DNS.</li></ul>
+<div class="related"><h2 style="font-size:1.2rem">More comparisons</h2><ul><li><a href="load-balancing.html">Elastic Load Balancing equivalent in Azure and Google Cloud</a></li><li><a href="content-delivery-network.html">CloudFront equivalent in Azure and Google Cloud</a></li><li><a href="virtual-machines.html">EC2 equivalent in Azure and Google Cloud</a></li><li><a href="serverless-functions.html">Lambda equivalent in Azure and Google Cloud</a></li><li><a href="../service-map.html">Full service map: every AWS, Azure and Google Cloud equivalent</a></li></ul></div></article>
+</main>
+<footer><div class="wrap"><div class="flinks"><a href="../service-map.html">Service map</a><a href="../calculator.html">Find a provider</a><a href="../free-plans.html">Free plans</a><a href="../certifications.html">Certifications</a><a href="../guides/serverless.html">Serverless</a><a href="../guides/kubernetes.html">Managed Kubernetes</a><a href="../guides/databases.html">Databases</a><a href="../guides/storage.html">Object storage</a></div><div class="flinks"><a href="../about.html">About</a><a href="../contact.html">Contact</a><a href="../privacy.html">Privacy</a><a href="../disclosure.html">Disclosure</a></div>Inframage is an independent comparison, last reviewed November 2026. Service names and features change often, so confirm details in each provider’s official documentation before you decide.</div></footer>
+
+</body>
+</html>
